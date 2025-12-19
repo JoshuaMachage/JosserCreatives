@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Josser Graphics Company</title>
+  <link rel="icon" href="ico.png">
+    <style>
+      :root{
+        --nav-height:64px;
+        --btn-radius:12px;
+        --accent: #222;
+        --text: #fff;
+      }
+      *{box-sizing:border-box}
+      body{
+        margin:0;
+        font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        color:var(--accent);
+        transition:background-color 450ms ease, color 450ms ease;
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+        align-items:stretch;
+        background: #f7f7f7;
+      }
+  
+      header{
+        padding:16px 24px;
+        display:flex;
+        align-items:center;
+        gap: 12px;
+      }
+      .logo{
+        width:48px;
+        height:48px;
+        border-radius:10px;
+        background:linear-gradient(135deg,#0ea573,#1e90ff);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        color:var(--text);
+        font-weight:700;
+        box-shadow:0 4px 12px rgba(0,0,0,0.12);
+        flex:0 0 48px;
+      }
+      .brand{
+        font-size:1.125rem;
+        font-weight:600;
+      }
+  
+      nav{
+        height:var(--nav-height);
+        display:flex;
+        align-items:center;
+        gap:12px;
+        padding:8px 16px;
+        margin:0 16px;
+        border-radius:14px;
+      }
+      .nav-list{ display:flex; gap:8px; margin-left:600px; padding:0; list-style:none; }
+      .nav-list a{
+        display:inline-block;
+        text-decoration:none;
+        color:var(--text);
+        padding:10px 14px;
+        border-radius:var(--btn-radius);
+        font-weight:600;
+        box-shadow:0 6px 18px rgba(0,0,0,0.08);
+        transition:transform 140ms ease, opacity 140ms;
+        -webkit-user-select: none;
+        user-select:none;
+      }
+      .nav-list a:active{ transform:translateY(1px) }
+      .nav-list a.green{ background:#16a34a } /* green */
+      .nav-list a.red{ background:#ef4444 }   /* red */
+      .nav-list a.blue{ background:#2563eb }  /* blue */
+      .nav-list a.random{ background:linear-gradient(135deg,#7c3aed,#06b6d4); }
+  
+      main{
+        padding:28px 24px;
+        flex:1;
+        display:grid;
+        grid-template-columns: 1fr;
+        gap:18px;
+        align-items:start;
+      }
+  
+      .hero{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap:20px;
+        align-items:center;
+        background:rgba(255,255,255,0.9);
+        padding:20px;
+        border-radius:12px;
+        box-shadow:0 8px 30px rgba(2,6,23,0.06);
+      }
+      .hero .left{
+        flex:1;
+        align-items: center;
+        
+      }
+      .hero .right{
+        flex:1;
+        align-items: center;
+        
+      }
+      .hero h1{ margin:0 0 8px; font-size:1.6rem; }
+      .hero p{ margin:0; color:#444 }
+
+      .hero h2{ margin:0 0 8px; font-size:1.6rem; }
+      .hero p{ margin:0; color:#444 }
+  
+      .cards{
+        gap:12px;
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        background:rgba(255,255,255,0.9);
+        padding:20px;
+        border-radius:12px;
+        box-shadow:0 8px 30px rgba(2,6,23,0.06);
+      }
+      .card{
+        background:rgba(255,255,255,0.9);
+        padding:14px;
+        border-radius:10px;
+        width: 30%;
+        box-shadow:0 6px 20px rgba(3,10,24,0.05);
+        
+      }
+  
+      footer{
+        padding:16px 24px;
+        text-align:center;
+        font-size:0.9rem;
+        color:#555;
+      }
+  
+      /* ensure text contrast for dark backgrounds */
+      .light-text{ color: #fff !important; }
+  
+      /* Moved from inline styles */
+      .brand-sub { font-size:.85rem; color:#666; }
+      .primary-nav { margin:0 16px 14px; }
+      .projects-rail { min-width:220px; }
+      .projects-title { background:#111; color:#fff; padding:12px; border-radius:8px; font-weight:600; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">JG</div>
+      <div>
+        <div class="brand">Josser Graphics Company</div>
+        <div class="brand-sub">Graphics design • Web development • Branding</div>
+      </div>
+  <nav aria-label="Primary navigation" role="navigation" class="primary-nav">
+    <ul class="nav-list">
+      <li><a href="#" class="green" data-color="green">Green</a></li>
+      <li><a href="#" class="red" data-color="red">Red</a></li>
+      <li><a href="#" class="blue" data-color="blue">Blue</a></li>
+      <li><a href="#" class="random" id="randomBtn" data-color="random">Randomly</a></li>
+    </ul>
+  </nav>
+    </header>
+  <main>
+    <section class="hero">
+      <div class="left">
+        <img src="about.jpg" alt="Sample graphic design" style="width:100%;max-width:400px;border-radius:8px;margin-top:16px; align-items: center;" />
+        <h1>Welcome to Josser Graphics Company</h1>
+        <p>Your one-stop solution for stunning graphics and web design. Explore our vibrant color themes using the navigation above!</p>
+    </div>
+
+    <div class="right">
+      <h2>About Us</h2>
+      <p>At Josser Graphics Company, we specialize in creating stunning visuals that captivate and engage audiences. Our team of talented designers and developers work closely with clients to bring their visions to life.</p>
+    <img src="about.jpg" alt="Sample graphic design" style="width:100%;max-width:400px;border-radius:8px;margin-top:16px; align-items: center;" />
+    </div>
+    </section>
+<div class="cards">
+      <div class="card">
+        <h3>Project Alpha</h3>
+        <p>A cutting-edge branding project for a tech startup, featuring sleek logos and modern web design.</p>
+      </div>
+      <div class="card">
+        <h3>Creative Campaign</h3>
+        <p>An innovative marketing campaign with eye-catching graphics and engaging social media content.</p>
+      </div>
+      <div class="card">
+        <h3>Website Redesign</h3>
+        <p>A complete overhaul of an e-commerce website, enhancing user experience and visual appeal.</p>
+      </div>
+  </div>
+  <footer>
+    © Josser Graphics Company — Crafted with creativity.
+  </footer>
+
+  <script>
+    // Utility: pick a random hue that avoids pure red (0°), green (120°) and blue (240°)
+    function isForbiddenHue(h){
+      const forbidden = [0, 120, 240]; // red, green, blue
+      const buffer = 14; // degrees of exclusion around each primary
+      for(const f of forbidden){
+        // circular distance
+        const d = Math.min(Math.abs(h - f), 360 - Math.abs(h - f));
+        if(d <= buffer) return true;
+      }
+      return false;
+    }
+
+    function randomSafeHSL(){
+      let h;
+      let attempts = 0;
+      do {
+        h = Math.floor(Math.random() * 360);
+        attempts++;
+        if(attempts > 50) break; // fallback just in case
+      } while (isForbiddenHue(h));
+      // saturation and lightness chosen for vibrant backgrounds
+      return `hsl(${h}deg 62% 48%)`;
+    }
+
+    // Set background color and ensure text contrast for dark bg
+    function applyBackgroundColor(cssColor){
+      document.body.style.background = cssColor;
+      // decide whether to use light text (for dark backgrounds)
+      // Use a quick luminance check by temporarily creating a color element
+      const el = document.createElement('div');
+      el.style.color = cssColor;
+      document.body.appendChild(el);
+      const computed = getComputedStyle(el).color;
+      document.body.removeChild(el);
+      // parse rgb(a)
+      const m = computed.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      if(m){
+        const r = +m[1], g = +m[2], b = +m[3];
+        // relative luminance approximation
+        const lum = 0.2126*r + 0.7152*g + 0.0722*b;
+        if(lum < 140){
+          document.body.classList.add('light-text');
+        } else {
+          document.body.classList.remove('light-text');
+        }
+      }
+    }
+
+    // Hook up nav buttons
+    document.querySelectorAll('.nav-list a').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        ev.preventDefault();
+        const kind = a.dataset.color;
+        if(kind === 'green'){
+          applyBackgroundColor('#16a34a');
+        } else if(kind === 'red'){
+          applyBackgroundColor('#ef4444');
+        } else if(kind === 'blue'){
+          applyBackgroundColor('#2563eb');
+        } else { // random
+          const c = randomSafeHSL();
+          applyBackgroundColor(c);
+        }
+      });
+    });
+
+    // Initialize "Roundomly" nav button background with a safe random color (not red/green/blue)
+    (function initRandomBtn(){
+      const btn = document.getElementById('randomBtn');
+      if(!btn) return;
+      const c = randomSafeHSL();
+      // use same color for the button but slightly brighter
+      btn.style.background = c;
+    })();
+  </script>
+</body>
+</html>
